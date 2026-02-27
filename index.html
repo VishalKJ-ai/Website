@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishal K Joshi &mdash; ML Engineer &amp; Data Scientist</title>
+<meta name="description" content="MSc Applied AI (Warwick). Building production ML systems at the intersection of artificial intelligence and financial markets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050505;--surface:rgba(255,255,255,0.03);--surface2:rgba(255,255,255,0.06);
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.12);
+  --text:#f0f0f0;--text2:rgba(255,255,255,0.55);--text3:rgba(255,255,255,0.3);
+  --purple:#8b5cf6;--blue:#3b82f6;--cyan:#06b6d4;--emerald:#10b981;
+  --grad1:#8b5cf6;--grad2:#3b82f6;--grad3:#06b6d4;
+  --radius:16px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none;transition:all 0.3s}
+::selection{background:var(--purple);color:#fff}
+
+/* ── Animated dot grid background ── */
+.dot-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,0.05) 1px,transparent 1px);
+  background-size:32px 32px}
+
+/* ── Cursor glow ── */
+.cursor-glow{position:fixed;width:600px;height:600px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(139,92,246,0.07) 0%,transparent 70%);
+  transform:translate(-50%,-50%);transition:left 0.3s ease,top 0.3s ease}
+
+/* ── Scroll reveal ── */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1),transform 0.8s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:0.1s}.reveal-d2{transition-delay:0.2s}.reveal-d3{transition-delay:0.3s}.reveal-d4{transition-delay:0.4s}
+
+/* ── Nav ── */
+nav{position:fixed;top:1rem;left:50%;transform:translateX(-50%);z-index:100;
+  background:rgba(10,10,10,0.7);backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--border);border-radius:100px;padding:0.4rem 0.5rem;
+  display:flex;align-items:center;gap:0.25rem}
+nav a{color:var(--text3);padding:0.45rem 1rem;border-radius:100px;font-size:0.82rem;font-weight:500;transition:all 0.25s}
+nav a:hover,nav a.active{color:var(--text);background:rgba(255,255,255,0.06)}
+nav .nav-logo{padding:0.45rem 1rem;font-weight:700;font-size:0.85rem;color:var(--text);
+  background:linear-gradient(135deg,var(--grad1),var(--grad2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── Hero ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8rem 2rem 6rem;position:relative;z-index:1}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.4;animation:float 8s ease-in-out infinite;pointer-events:none}
+.hero-orb-1{width:400px;height:400px;background:var(--purple);top:15%;left:15%;animation-delay:0s}
+.hero-orb-2{width:350px;height:350px;background:var(--blue);top:20%;right:15%;animation-delay:-3s}
+.hero-orb-3{width:300px;height:300px;background:var(--cyan);bottom:20%;left:40%;animation-delay:-5s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(20px,-30px) scale(1.05)}66%{transform:translate(-15px,20px) scale(0.95)}}
+
+.hero .overline{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--text2);letter-spacing:2px;text-transform:uppercase;margin-bottom:2rem;
+  display:inline-flex;align-items:center;gap:0.75rem;
+  background:var(--surface2);border:1px solid var(--border);border-radius:100px;padding:0.5rem 1.5rem}
+.hero .overline .pulse{width:8px;height:8px;border-radius:50%;background:var(--emerald);position:relative}
+.hero .overline .pulse::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:var(--emerald);opacity:0.4;animation:ping 2s ease infinite}
+@keyframes ping{0%{transform:scale(1);opacity:0.4}100%{transform:scale(2.5);opacity:0}}
+
+.hero h1{font-size:clamp(2.8rem,7vw,5rem);font-weight:900;letter-spacing:-3px;line-height:1.05;margin-bottom:1.5rem;
+  background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,0.6) 50%,rgba(139,92,246,0.8) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .sub{font-size:1.15rem;color:var(--text2);max-width:520px;line-height:1.9;font-weight:400;margin-bottom:3rem}
+.hero .sub strong{color:var(--text);font-weight:500}
+
+.hero .cta-row{display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.75rem;border-radius:12px;font-weight:600;font-size:0.88rem;transition:all 0.3s;border:none;cursor:pointer;position:relative}
+.btn-glow{background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;overflow:hidden}
+.btn-glow::before{content:"";position:absolute;inset:-1px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--blue));z-index:-1;filter:blur(12px);opacity:0.5;transition:opacity 0.3s}
+.btn-glow:hover{transform:translateY(-2px)}.btn-glow:hover::before{opacity:0.8}
+.btn-glass{background:var(--surface2);border:1px solid var(--border2);color:var(--text2);backdrop-filter:blur(10px)}
+.btn-glass:hover{color:var(--text);border-color:rgba(255,255,255,0.25);transform:translateY(-2px)}
+.btn svg{width:16px;height:16px}
+
+.scroll-line{position:absolute;bottom:3rem;left:50%;width:1px;height:50px;
+  background:linear-gradient(to bottom,var(--purple),transparent);animation:scrollpulse 2s ease infinite}
+@keyframes scrollpulse{0%{opacity:0;height:20px}50%{opacity:1;height:50px}100%{opacity:0;height:50px}}
+
+/* ── Sections ── */
+section{padding:7rem 2rem;position:relative;z-index:1}
+.container{max-width:1080px;margin:0 auto}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:600}
+.section-title{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;letter-spacing:-1.5px;margin-bottom:0.75rem;line-height:1.2}
+.section-desc{color:var(--text2);font-size:1rem;margin-bottom:3.5rem;max-width:500px;line-height:1.85}
+
+/* ── Gradient divider ── */
+.grad-line{height:1px;background:linear-gradient(90deg,transparent,var(--purple),var(--blue),var(--cyan),transparent);margin:0 auto;max-width:600px}
+
+/* ── About ── */
+.about-grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:3.5rem;align-items:start}
+.about-text{font-size:0.95rem;color:var(--text2);line-height:1.9}
+.about-text p{margin-bottom:1.5rem}
+.about-text strong{color:var(--text);font-weight:600}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem;text-align:center;
+  position:relative;overflow:hidden;transition:all 0.4s}
+.metric::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(139,92,246,0.05),rgba(6,182,212,0.05));opacity:0;transition:opacity 0.4s}
+.metric:hover{border-color:var(--border2);transform:translateY(-3px)}.metric:hover::before{opacity:1}
+.metric .val{font-size:1.8rem;font-weight:900;letter-spacing:-1px;position:relative;
+  background:linear-gradient(135deg,var(--purple),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.metric .lbl{font-size:0.75rem;color:var(--text3);margin-top:0.4rem;line-height:1.45;position:relative}
+
+/* ── Projects ── */
+.proj{position:relative;border-radius:20px;padding:2.25rem;margin-bottom:1.25rem;
+  background:var(--surface);border:1px solid var(--border);overflow:hidden;transition:all 0.4s}
+.proj::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--purple),var(--blue),transparent);opacity:0;transition:opacity 0.4s}
+.proj:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.proj:hover::before{opacity:1}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;gap:0.75rem}
+.proj h3{font-size:1.15rem;font-weight:700;letter-spacing:-0.3px}
+.proj .tags{display:flex;gap:0.35rem;flex-wrap:wrap}
+.proj .tag{font-family:'JetBrains Mono',monospace;font-size:0.68rem;padding:0.25rem 0.65rem;border-radius:100px;font-weight:500;
+  background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(59,130,246,0.12));
+  border:1px solid rgba(139,92,246,0.15);color:var(--purple)}
+.proj .desc{color:var(--text2);font-size:0.92rem;line-height:1.8;margin-bottom:1.25rem}
+.proj ul{list-style:none}
+.proj li{padding:0.4rem 0 0.4rem 1.75rem;position:relative;color:var(--text2);font-size:0.9rem;line-height:1.75}
+.proj li::before{content:"";position:absolute;left:0;top:0.95rem;width:8px;height:1px;background:linear-gradient(90deg,var(--purple),var(--blue))}
+.proj li strong{color:var(--text);font-weight:600}
+
+/* ── Experience ── */
+.timeline{position:relative;padding-left:2.5rem}
+.timeline::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,var(--purple),var(--blue),var(--border),transparent)}
+.tl-item{margin-bottom:3rem;position:relative}
+.tl-item::before{content:"";position:absolute;left:-2.5rem;top:6px;width:10px;height:10px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--purple);margin-left:-4.5px;transition:all 0.3s}
+.tl-item:hover::before{background:var(--purple);box-shadow:0 0 15px rgba(139,92,246,0.5)}
+.tl-item h3{font-size:1.02rem;font-weight:700;letter-spacing:-0.2px;margin-bottom:0.25rem}
+.tl-meta{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem}
+.tl-tag{font-size:0.72rem;padding:0.2rem 0.6rem;border-radius:100px;font-weight:500;
+  background:var(--surface2);border:1px solid var(--border);color:var(--text2)}
+.tl-item ul{list-style:none}
+.tl-item li{padding:0.2rem 0 0.2rem 1.25rem;position:relative;font-size:0.88rem;color:var(--text2);line-height:1.8}
+.tl-item li::before{content:"";position:absolute;left:0;top:0.85rem;width:6px;height:1px;background:var(--text3)}
+.tl-item li strong{color:var(--text);font-weight:600}
+
+/* ── Skills ── */
+.skills-wrap{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:3rem;position:relative;overflow:hidden}
+.skills-wrap::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--purple),var(--blue),var(--cyan),transparent)}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem}
+.skill-col h4{font-size:0.72rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:1.25rem;font-weight:700;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.skill-col .items{display:flex;flex-direction:column;gap:0.6rem}
+.skill-item{font-size:0.88rem;color:var(--text2);display:flex;align-items:center;gap:0.6rem;transition:color 0.25s;cursor:default}
+.skill-item:hover{color:var(--text)}
+.skill-item::before{content:"";width:4px;height:4px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--purple),var(--blue));transition:transform 0.25s}
+.skill-item:hover::before{transform:scale(1.8)}
+
+/* ── Education ── */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.edu{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;transition:all 0.4s;position:relative;overflow:hidden}
+.edu::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--purple),var(--blue));transform:scaleX(0);transition:transform 0.4s;transform-origin:left}
+.edu:hover{border-color:var(--border2);transform:translateY(-3px)}.edu:hover::after{transform:scaleX(1)}
+.edu .degree{font-weight:700;font-size:1rem;margin-bottom:0.2rem}
+.edu .school{color:var(--text2);font-size:0.9rem;margin-bottom:0.15rem}
+.edu .year{font-family:'JetBrains Mono',monospace;color:var(--text3);font-size:0.78rem;margin-bottom:0.85rem}
+.edu .modules{font-size:0.82rem;color:var(--text3);line-height:1.7}
+
+/* ── Contact ── */
+.contact-section{text-align:center;padding:8rem 2rem;position:relative}
+.contact-section .section-desc{margin:0 auto 3rem;text-align:center;max-width:400px}
+.contact-grid{display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap}
+.contact-pill{display:inline-flex;align-items:center;gap:0.5rem;padding:0.7rem 1.5rem;border-radius:100px;font-size:0.88rem;font-weight:500;
+  background:var(--surface);border:1px solid var(--border);color:var(--text2);transition:all 0.3s}
+.contact-pill:hover{color:var(--text);border-color:var(--purple);background:rgba(139,92,246,0.06);transform:translateY(-2px)}
+
+/* ── Footer ── */
+footer{text-align:center;padding:3rem 2rem;font-size:0.78rem;color:var(--text3);border-top:1px solid var(--border)}
+
+/* ── Responsive ── */
+@media(max-width:900px){
+  .about-grid,.edu-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  nav{top:0.5rem;padding:0.3rem 0.4rem}
+  nav a{padding:0.35rem 0.7rem;font-size:0.75rem}
+  section{padding:5rem 1.5rem}
+  .skills-grid{grid-template-columns:1fr}
+  .proj{padding:1.5rem}
+  .skills-wrap{padding:2rem 1.5rem}
+  .hero-orb{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="dot-grid"></div>
+<div class="cursor-glow" id="glow"></div>
+
+<!-- ── Nav ── -->
+<nav>
+  <span class="nav-logo">VKJ</span>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- ════════ HERO ════════ -->
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="overline"><span class="pulse"></span> Open to opportunities</div>
+  <h1>Machine learning<br>for financial markets.</h1>
+  <p class="sub">MSc Applied AI at <strong>Warwick</strong>. Economics from <strong>Manchester</strong>. Hedge fund &amp; private equity experience. I build ML systems that understand markets.</p>
+  <div class="cta-row">
+    <a href="mailto:vishalkjoshi04@gmail.com" class="btn btn-glow">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+      Get in Touch</a>
+    <a href="https://linkedin.com/in/vishal-joshi-ai" class="btn btn-glass" target="_blank">LinkedIn</a>
+    <a href="https://github.com/VishalKJ-ai" class="btn btn-glass" target="_blank">GitHub</a>
+  </div>
+  <div class="scroll-line"></div>
+</section>
+
+<div class="grad-line"></div>
+
+<!-- ════════ ABOUT ════════ -->
+<section id="about">
+<div class="container">
+  <div class="reveal">
+    <div class="section-label">About</div>
+    <div class="section-title">Finance intuition.<br>Engineering execution.</div>
+  </div>
+  <div style="height:2rem"></div>
+  <div class="about-grid">
+    <div class="about-text reveal reveal-d1">
+      <p>I'm completing an MSc in Applied AI at the <strong>University of Warwick</strong> (Predicted Distinction), building on a quantitative economics degree from the <strong>University of Manchester</strong>.</p>
+      <p>What makes me different from most AI graduates: I've worked inside <strong>hedge fund consulting</strong> and <strong>private equity</strong> in London. I've sat in rooms where investment decisions get made. I understand what models need to do in production &mdash; not just in notebooks.</p>
+      <p>I've built ML systems that process thousands of securities daily and economic forecasting pipelines using Bank of England data that are actively used in academic research. I'm looking for <strong>ML Engineer</strong> or <strong>Data Scientist</strong> roles where rigorous AI meets real business problems.</p>
+    </div>
+    <div class="metrics reveal reveal-d2">
+      <div class="metric"><div class="val" data-target="78">0</div><div class="lbl">Market downturn prediction accuracy (%)</div></div>
+      <div class="metric"><div class="val" data-target="1000">0</div><div class="lbl">Securities processed daily</div></div>
+      <div class="metric"><div class="val" data-target="85">0</div><div class="lbl">Reduction in manual risk assessment (%)</div></div>
+      <div class="metric"><div class="val" data-target="50">0</div><div class="lbl">Macro variables in forecasting pipeline</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="grad-line"></div>
+
+<!-- ════════ PROJECTS ════════ -->
+<section id="projects">
+<div class="container">
+  <div class="reveal">
+    <div class="section-label">Projects</div>
+    <div class="section-title">Deployed systems,<br>not notebooks.</div>
+    <div class="section-desc">End-to-end ML pipelines in production. Real data, real infrastructure, real impact.</div>
+  </div>
+
+  <div class="proj reveal reveal-d1">
+    <div class="proj-top">
+      <h3>AI-Powered Portfolio Risk Monitor</h3>
+      <div class="tags">
+        <span class="tag">PyTorch</span><span class="tag">LSTM</span><span class="tag">NLP</span><span class="tag">AWS</span>
+      </div>
+    </div>
+    <p class="desc">Production system monitoring equity risk across 1,000+ securities using deep learning and real-time NLP on financial news feeds.</p>
+    <ul>
+      <li><strong>Random Forest + LSTM ensemble</strong> achieving 78% accuracy in predicting market downturns</li>
+      <li><strong>NLP sentiment analysis</strong> on financial news, detecting risk signals 2&ndash;3 days before major price movements</li>
+      <li>Deployed on <strong>AWS</strong> with automated daily processing, eliminating 85% of manual risk assessment workload</li>
+    </ul>
+  </div>
+
+  <div class="proj reveal reveal-d2">
+    <div class="proj-top">
+      <h3>Automated Economic Forecasting Pipeline</h3>
+      <div class="tags">
+        <span class="tag">XGBoost</span><span class="tag">Docker</span><span class="tag">CI/CD</span><span class="tag">BoE API</span>
+      </div>
+    </div>
+    <p class="desc">Fully automated system ingesting macroeconomic data from government APIs, generating daily forecasts via containerised CI/CD pipeline.</p>
+    <ul>
+      <li><strong>ETL pipeline</strong> integrating ONS and Bank of England APIs, processing 50+ economic time series</li>
+      <li>Ensemble models (<strong>XGBoost + Neural Networks</strong>) achieving 12% accuracy improvement over baseline</li>
+      <li>Containerised with Docker, CI/CD via GitHub Actions &mdash; <strong>adopted by a university economics department</strong></li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<div class="grad-line"></div>
+
+<!-- ════════ EXPERIENCE ════════ -->
+<section id="experience">
+<div class="container">
+  <div class="reveal">
+    <div class="section-label">Experience</div>
+    <div class="section-title">Hedge funds. Private equity. M&amp;A.</div>
+    <div class="section-desc">Quantitative analysis and data-driven decisions where the stakes are real.</div>
+  </div>
+
+  <div class="timeline reveal reveal-d1">
+    <div class="tl-item">
+      <h3>Technical Analyst &mdash; Clement Advisory Limited</h3>
+      <div class="tl-meta">
+        <span class="tl-tag">Hedge Fund Consulting</span><span class="tl-tag">London</span><span class="tl-tag">Jul&ndash;Aug 2024</span>
+      </div>
+      <ul>
+        <li>Built quantitative cost-efficiency models for international hedge fund clients, delivering <strong>6% cost reduction</strong></li>
+        <li>Conducted data-driven regulatory research for FCA compliance, cutting client onboarding time by <strong>10%</strong></li>
+        <li>Designed analytical frameworks for strategic presentations, increasing stakeholder engagement by <strong>15%</strong></li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <h3>Operations &amp; Data Analyst &mdash; Lundy Investors Limited</h3>
+      <div class="tl-meta">
+        <span class="tl-tag">Private Equity</span><span class="tl-tag">London</span><span class="tl-tag">Jun&ndash;Jul 2024</span>
+      </div>
+      <ul>
+        <li>Led market due diligence and quantitative analysis on emerging-market PE targets across <strong>4 sectors</strong></li>
+        <li>Presented investment findings to <strong>200+ stakeholders</strong>, driving 20% increase in reporting engagement</li>
+        <li>Built automated portfolio KPI reporting packages, improving efficiency by <strong>8%</strong></li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <h3>Trainee Accounts Administrator &mdash; SCC</h3>
+      <div class="tl-meta">
+        <span class="tl-tag">IT Services &amp; M&amp;A</span><span class="tl-tag">Birmingham</span><span class="tl-tag">Jun&ndash;Aug 2023</span>
+      </div>
+      <ul>
+        <li>Applied statistical methods for scenario planning and balance sheet exposure identification in M&amp;A</li>
+        <li>Engineered Excel automation reducing M&amp;A transaction reporting time by <strong>20%</strong></li>
+        <li>Analysed supplier accounts and aged debtors, improving cash flow projections by <strong>3%</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="grad-line"></div>
+
+<!-- ════════ SKILLS ════════ -->
+<section>
+<div class="container">
+  <div class="reveal">
+    <div class="section-label">Technical</div>
+    <div class="section-title">Toolkit.</div>
+  </div>
+  <div style="height:1.5rem"></div>
+  <div class="skills-wrap reveal reveal-d1">
+    <div class="skills-grid">
+      <div class="skill-col">
+        <h4>Languages</h4>
+        <div class="items">
+          <div class="skill-item">Python</div>
+          <div class="skill-item">SQL</div>
+          <div class="skill-item">Git</div>
+        </div>
+      </div>
+      <div class="skill-col">
+        <h4>ML &amp; Deep Learning</h4>
+        <div class="items">
+          <div class="skill-item">PyTorch</div>
+          <div class="skill-item">TensorFlow</div>
+          <div class="skill-item">scikit-learn</div>
+          <div class="skill-item">XGBoost</div>
+          <div class="skill-item">Statistical Modelling</div>
+        </div>
+      </div>
+      <div class="skill-col">
+        <h4>Engineering</h4>
+        <div class="items">
+          <div class="skill-item">Docker</div>
+          <div class="skill-item">AWS</div>
+          <div class="skill-item">GitHub Actions CI/CD</div>
+          <div class="skill-item">ETL Pipelines</div>
+          <div class="skill-item">Predictive Analytics</div>
+        </div>
+      </div>
+      <div class="skill-col">
+        <h4>Domain</h4>
+        <div class="items">
+          <div class="skill-item">Econometrics</div>
+          <div class="skill-item">Portfolio Analytics</div>
+          <div class="skill-item">Financial Modelling</div>
+          <div class="skill-item">Time Series</div>
+          <div class="skill-item">NLP / Sentiment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="grad-line"></div>
+
+<!-- ════════ EDUCATION ════════ -->
+<section id="education">
+<div class="container">
+  <div class="reveal">
+    <div class="section-label">Education</div>
+    <div class="section-title">Academic foundation.</div>
+  </div>
+  <div style="height:1.5rem"></div>
+  <div class="edu-grid">
+    <div class="edu reveal reveal-d1">
+      <div class="degree">MSc Applied Artificial Intelligence</div>
+      <div class="school">University of Warwick</div>
+      <div class="year">2025 &ndash; 2026 &middot; Predicted Distinction</div>
+      <div class="modules">Deep Learning &middot; Programming for AI &middot; Applied Statistics &middot; Data Mining</div>
+    </div>
+    <div class="edu reveal reveal-d2">
+      <div class="degree">BSc (Hons) Economics &mdash; 2:1</div>
+      <div class="school">University of Manchester</div>
+      <div class="year">2022 &ndash; 2025</div>
+      <div class="modules">Econometrics &middot; Computing for Social Scientists &middot; Financial Markets &middot; Investment Analysis</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="grad-line"></div>
+
+<!-- ════════ CONTACT ════════ -->
+<section id="contact" class="contact-section">
+<div class="container reveal">
+  <div class="section-label">Contact</div>
+  <div class="section-title">Let's talk.</div>
+  <div class="section-desc">Open to ML Engineer and Data Scientist roles in the UK.</div>
+  <div class="contact-grid">
+    <a href="mailto:vishalkjoshi04@gmail.com" class="contact-pill">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+      vishalkjoshi04@gmail.com</a>
+    <a href="tel:+447990167367" class="contact-pill">+44 7990 167367</a>
+    <a href="https://linkedin.com/in/vishal-joshi-ai" class="contact-pill" target="_blank">LinkedIn</a>
+    <a href="https://github.com/VishalKJ-ai" class="contact-pill" target="_blank">GitHub</a>
+  </div>
+</div>
+</section>
+
+<footer>&copy; 2026 Vishal K Joshi</footer>
+
+<script>
+// Cursor glow
+const glow=document.getElementById('glow');
+document.addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+
+// Scroll reveal
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Animated counters
+const counterObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){
+  const el=e.target;const target=parseInt(el.dataset.target);
+  const suffix=target>=1000?'+':target===78||target===85?'%':'+';
+  const displayTarget=target>=1000?'1,000':target.toString();
+  let start=0;const duration=2000;const startTime=performance.now();
+  function tick(now){const elapsed=now-startTime;const progress=Math.min(elapsed/duration,1);
+    const eased=1-Math.pow(1-progress,4);const current=Math.round(eased*target);
+    el.textContent=current>=1000?current.toLocaleString():current.toString();
+    if(progress<1)requestAnimationFrame(tick);else el.textContent=displayTarget+suffix}
+  requestAnimationFrame(tick);counterObs.unobserve(el)}})},{threshold:0.5});
+document.querySelectorAll('.val[data-target]').forEach(el=>counterObs.observe(el));
+
+// Active nav
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('nav a');
+window.addEventListener('scroll',()=>{let current='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-200)current=s.id});
+  navLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+current)})});
+</script>
+</body>
+</html>
